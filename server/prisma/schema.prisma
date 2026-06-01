@@ -1,0 +1,184 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+enum CharacterClass {
+  WARRIOR
+  MAGE
+  ROGUE
+}
+
+enum StatType {
+  STR
+  INT
+  AGI
+  VIT
+  WIS
+}
+
+enum CampaignStatus {
+  ACTIVE
+  COMPLETED
+  FAILED
+}
+
+enum QuestStatus {
+  PENDING
+  ACTIVE
+  COMPLETED
+  FAILED
+}
+
+enum BossDifficulty {
+  E
+  D
+  C
+  B
+  A
+  S
+}
+
+enum BossStatus {
+  LOCKED
+  ACTIVE
+  DEFEATED
+  FAILED
+}
+
+enum EquipmentSlot {
+  WEAPON
+  ARMOR
+  ACCESSORY
+}
+
+enum ItemRarity {
+  COMMON
+  RARE
+  EPIC
+  LEGENDARY
+}
+
+enum GMEventType {
+  QUEST_COMPLETE
+  BOSS_DEFEATED
+  LEVEL_UP
+}
+
+model User {
+  id           String     @id @default(uuid())
+  username     String     @unique
+  email        String     @unique
+  passwordHash String
+  createdAt    DateTime   @default(now())
+  character    Character?
+}
+
+model Character {
+  id        String             @id @default(uuid())
+  userId    String             @unique
+  user      User               @relation(fields: [userId], references: [id])
+  name      String
+  class     CharacterClass
+  level     Int                @default(1)
+  totalXp   Int                @default(0)
+  avatarUrl String?
+  stats     Stat[]
+  skills    Skill[]
+  campaigns Campaign[]
+  equipment CharacterEquipment[]
+  gmLogs    GMLog[]
+}
+
+model Stat {
+  id          String    @id @default(uuid())
+  characterId String
+  character   Character @relation(fields: [characterId], references: [id])
+  type        StatType
+  value       Int       @default(5)
+}
+
+model Skill {
+  id          String    @id @default(uuid())
+  characterId String
+  character   Character @relation(fields: [characterId], references: [id])
+  name        String
+  level       Int       @default(1)
+  xp          Int       @default(0)
+  xpToNext    Int       @default(100)
+  domain      String
+}
+
+model Campaign {
+  id          String         @id @default(uuid())
+  characterId String
+  character   Character      @relation(fields: [characterId], references: [id])
+  title       String
+  narrative   String
+  status      CampaignStatus @default(ACTIVE)
+  createdAt   DateTime       @default(now())
+  quests      Quest[]
+  bossBattle  BossBattle?
+}
+
+model Quest {
+  id          String      @id @default(uuid())
+  campaignId  String
+  campaign    Campaign    @relation(fields: [campaignId], references: [id])
+  title       String
+  description String
+  xpReward    Int
+  statReward  StatType?
+  status      QuestStatus @default(PENDING)
+  deadline    DateTime?
+  completedAt DateTime?
+}
+
+model BossBattle {
+  id           String         @id @default(uuid())
+  campaignId   String         @unique
+  campaign     Campaign       @relation(fields: [campaignId], references: [id])
+  name         String
+  description  String
+  difficulty   BossDifficulty
+  status       BossStatus     @default(LOCKED)
+  timeLimitHrs Int
+  xpReward     Int
+  startedAt    DateTime?
+  items        EquipmentItem[]
+}
+
+model EquipmentItem {
+  id            String               @id @default(uuid())
+  name          String
+  slot          EquipmentSlot
+  rarity        ItemRarity
+  statBonusType StatType
+  statBonusVal  Int
+  unlockedById  String?
+  unlockedBy    BossBattle?          @relation(fields: [unlockedById], references: [id])
+  flavorText    String
+  characters    CharacterEquipment[]
+}
+
+model CharacterEquipment {
+  id          String        @id @default(uuid())
+  characterId String
+  character   Character     @relation(fields: [characterId], references: [id])
+  itemId      String
+  item        EquipmentItem @relation(fields: [itemId], references: [id])
+  equipped    Boolean       @default(false)
+  acquiredAt  DateTime      @default(now())
+}
+
+model GMLog {
+  id            String      @id @default(uuid())
+  characterId   String
+  character     Character   @relation(fields: [characterId], references: [id])
+  eventType     GMEventType
+  promptContext String
+  gmResponse    String
+  createdAt     DateTime    @default(now())
+}
