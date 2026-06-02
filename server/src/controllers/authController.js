@@ -8,11 +8,9 @@ const register = async (req, res, next) => {
     const { username, email, password } = req.body;
 
     // Check if user already exists
-    const existing = await prisma.user.findFirst({
-      where: { OR: [{ email }, { username }] }
-    });
+    const existing = await prisma.user.findUnique({ where: { email } });
     if (existing) {
-      return res.status(400).json({ message: 'Username or email already taken' });
+      return res.status(400).json({ success: false, message: 'Email already in use' });
     }
 
     // Hash the password
@@ -23,8 +21,7 @@ const register = async (req, res, next) => {
       data: { username, email, passwordHash }
     });
 
-    res.status(201).json({ message: 'Account created successfully', userId: user.id });
-
+    res.status(201).json({ success: true, message: 'Account created', userId: user.id });
   } catch (err) {
     next(err);
   }
@@ -38,24 +35,23 @@ const login = async (req, res, next) => {
     // Find user by email
     const user = await prisma.user.findUnique({ where: { email } });
     if (!user) {
-      return res.status(401).json({ message: 'Invalid email or password' });
+      return res.status(401).json({ success: false, message: 'Invalid email or password' });
     }
 
     // Compare password with hash
-    const match = await bcrypt.compare(password, user.passwordHash);
-    if (!match) {
-      return res.status(401).json({ message: 'Invalid email or password' });
+    const isMatch = await bcrypt.compare(password, user.passwordHash);
+    if (!isMatch) {
+      return res.status(401).json({ success: false, message: 'Invalid email or password' });
     }
 
-    // Sign a JWT token
+    // Sign JWT token
     const token = jwt.sign(
       { userId: user.id },
       process.env.JWT_SECRET,
       { expiresIn: process.env.JWT_EXPIRES_IN }
     );
 
-    res.json({ token, userId: user.id, username: user.username });
-
+    res.json({ success: true, token, userId: user.id });
   } catch (err) {
     next(err);
   }

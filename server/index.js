@@ -14,7 +14,7 @@ app.use('/api/auth', require('./src/routes/auth'));
 
 // Health check
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'Server is running', game: 'Project Ascension' });
+  res.json({ status: 'Server is running' });
 });
 
 // Error handler (always last)
