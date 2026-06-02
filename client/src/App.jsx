@@ -1,9 +1,16 @@
-function App() {
-  return (
-    <div className="bg-purple-900 min-h-screen flex items-center justify-center">
-      <h1 className="text-yellow-400 text-4xl font-bold">Project Ascension</h1>
-    </div>
-  )
-}
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import CharacterCreate from './pages/CharacterCreate';
 
-export default App
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/create-character" element={<CharacterCreate />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
