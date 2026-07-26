@@ -55,4 +55,25 @@ const getCharacter = async (req, res) => {
 
   res.json(character);
 };
-module.exports = { createCharacter, getCharacter };
+const getCharacterByUserId = async (req, res) => {
+  const { userId } = req.params;
+
+  if (userId !== req.userId) {
+    return res.status(403).json({ error: 'Not authorized' });
+  }
+
+  const character = await prisma.character.findUnique({
+    where: { userId },
+    include: {
+      stats: true,
+      skills: true,
+    },
+  });
+
+  if (!character) {
+    return res.status(404).json({ error: 'Character not found' });
+  }
+
+  res.json(character);
+};
+module.exports = { createCharacter, getCharacter, getCharacterByUserId };

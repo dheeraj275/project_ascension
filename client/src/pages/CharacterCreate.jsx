@@ -31,7 +31,7 @@ export default function CharacterCreate() {
       return;
     }
 
-    alert(`Character ${data.name} created!`);
+    window.location.href = '/character';
   };
 
   return (

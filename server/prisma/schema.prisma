@@ -146,10 +146,11 @@ model BossBattle {
   status       BossStatus     @default(LOCKED)
   timeLimitHrs Int
   xpReward     Int
+  maxHp        Int            @default(100)
+  currentHp    Int            @default(100)
   startedAt    DateTime?
   items        EquipmentItem[]
 }
-
 model EquipmentItem {
   id            String               @id @default(uuid())
   name          String

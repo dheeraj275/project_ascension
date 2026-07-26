@@ -26,7 +26,16 @@ export default function Login() {
 
     localStorage.setItem('token', data.token);
     localStorage.setItem('userId', data.userId);
-    window.location.href = '/create-character';
+
+    const charRes = await fetch(`http://localhost:3000/api/characters/user/${data.userId}`, {
+      headers: { Authorization: `Bearer ${data.token}` },
+    });
+
+    if (charRes.ok) {
+      window.location.href = '/dashboard';
+    } else {
+      window.location.href = '/create-character';
+    }
   };
 
   return (
@@ -58,12 +67,14 @@ export default function Login() {
         >
           Login
         </button>
-    <p className="text-center text-gray-400 mt-4">
-  Don't have an account?{' '}
-  <a href="/register" className="text-indigo-400 hover:underline">
-    Register
-  </a>
-</p>  </div>
+
+        <p className="text-center text-gray-400 mt-4">
+          Don't have an account?{' '}
+          <a href="/register" className="text-indigo-400 hover:underline">
+            Register
+          </a>
+        </p>
+      </div>
     </div>
   );
 }

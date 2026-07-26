@@ -12,6 +12,8 @@ app.use(express.json());
 // Routes
 app.use('/api/auth', require('./src/routes/auth'));
 app.use('/api/characters', require('./src/routes/character'));
+app.use('/api/quests', require('./src/routes/quests'));
+app.use('/api/boss', require('./src/routes/boss'));
 // Health check
 app.get('/api/health', (req, res) => {
   res.json({ status: 'Server is running' });
