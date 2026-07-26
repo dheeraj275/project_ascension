@@ -14,13 +14,13 @@ export default function Boss() {
 
   useEffect(() => {
     const fetchData = async () => {
-      const charRes = await fetch(`http://localhost:3000/api/characters/user/${userId}`, {
+      const charRes = await fetch(`https://project-ascension.onrender.com/api/characters/user/${userId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const charData = await charRes.json();
       setCharacterId(charData.id);
 
-      const bossRes = await fetch(`http://localhost:3000/api/boss/${charData.id}`, {
+      const bossRes = await fetch(`https://project-ascension.onrender.com/api/boss/${charData.id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -38,7 +38,7 @@ export default function Boss() {
       return;
     }
 
-    const res = await fetch('http://localhost:3000/api/boss', {
+    const res = await fetch('https://project-ascension.onrender.com/api/boss', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
       body: JSON.stringify({ ...form, characterId }),
@@ -51,7 +51,7 @@ export default function Boss() {
   };
 
   const handleDefeat = async () => {
-    const res = await fetch(`http://localhost:3000/api/boss/${boss.id}/defeat`, {
+    const res = await fetch(`https://project-ascension.onrender.com/api/boss/${boss.id}/defeat`, {
       method: 'PATCH',
       headers: { Authorization: `Bearer ${token}` },
     });

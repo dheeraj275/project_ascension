@@ -15,7 +15,7 @@ export default function CharacterCreate() {
 
     const token = localStorage.getItem('token');
 
-    const res = await fetch('http://localhost:3000/api/characters', {
+    const res = await fetch('https://project-ascension.onrender.com/api/characters', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

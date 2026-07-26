@@ -11,7 +11,7 @@ export default function Login() {
       return;
     }
 
-    const res = await fetch('http://localhost:3000/api/auth/login', {
+    const res = await fetch('https://project-ascension.onrender.com/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password }),
@@ -27,7 +27,7 @@ export default function Login() {
     localStorage.setItem('token', data.token);
     localStorage.setItem('userId', data.userId);
 
-    const charRes = await fetch(`http://localhost:3000/api/characters/user/${data.userId}`, {
+    const charRes = await fetch(`https://project-ascension.onrender.com/api/characters/user/${data.userId}`, {
       headers: { Authorization: `Bearer ${data.token}` },
     });
 

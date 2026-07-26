@@ -11,13 +11,13 @@ export default function Dashboard() {
 
   useEffect(() => {
     const fetchData = async () => {
-      const charRes = await fetch(`http://localhost:3000/api/characters/user/${userId}`, {
+      const charRes = await fetch(`https://project-ascension.onrender.com/api/characters/user/${userId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const charData = await charRes.json();
       setCharacter(charData);
 
-      const questRes = await fetch(`http://localhost:3000/api/quests/${charData.id}`, {
+      const questRes = await fetch(`https://project-ascension.onrender.com/api/quests/${charData.id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const questData = await questRes.json();

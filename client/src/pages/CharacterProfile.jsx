@@ -10,7 +10,7 @@ export default function CharacterProfile() {
       const userId = localStorage.getItem('userId');
 
       // First get character id by userId
-      const res = await fetch(`http://localhost:3000/api/characters/user/${userId}`, {
+      const res = await fetch(`https://project-ascension.onrender.com/api/characters/user/${userId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 

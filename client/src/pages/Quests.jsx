@@ -11,7 +11,7 @@ export default function Quests() {
 
   useEffect(() => {
     const fetchCharacter = async () => {
-      const res = await fetch(`http://localhost:3000/api/characters/user/${userId}`, {
+      const res = await fetch(`https://project-ascension.onrender.com/api/characters/user/${userId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -22,7 +22,7 @@ export default function Quests() {
   }, []);
 
   const fetchQuests = async (cId) => {
-    const res = await fetch(`http://localhost:3000/api/quests/${cId}`, {
+    const res = await fetch(`https://project-ascension.onrender.com/api/quests/${cId}`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     const data = await res.json();
@@ -35,7 +35,7 @@ export default function Quests() {
       return;
     }
 
-    const res = await fetch('http://localhost:3000/api/quests', {
+    const res = await fetch('https://project-ascension.onrender.com/api/quests', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
       body: JSON.stringify({ ...form, characterId }),
@@ -50,7 +50,7 @@ export default function Quests() {
   };
 
   const handleComplete = async (questId) => {
-    const res = await fetch(`http://localhost:3000/api/quests/${questId}/complete`, {
+    const res = await fetch(`https://project-ascension.onrender.com/api/quests/${questId}/complete`, {
       method: 'PATCH',
       headers: { Authorization: `Bearer ${token}` },
     });
